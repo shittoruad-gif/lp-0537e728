@@ -316,5 +316,28 @@ const t=document.querySelector('.scene_tr');if(t&&!r)t.innerHTML+=t.innerHTML;})
   }
 })();
 </script>
+<style>.f .hv_ttl.cp-long{font-size:clamp(26px,2.8vw,42px)}@media (max-width:740px){.f .hv_ttl.cp-long{font-size:calc(var(--u)*6.8);top:calc(var(--u)*67)}}</style>
+<!-- campaign-switch: 日付（日本時間）でキャンペーン名と期限を切り替える。12/25までは書いてあるまま -->
+<script>
+(function(){
+var P=[{from:'2026-12-26',n:['ピラティスデビュー','応援キャンペーン'],ds:'12/31',dd:'12.31',w:'THU',wj:'木'},
+       {from:'2027-01-01',n:['新年の体づくり','応援キャンペーン'],ds:'1/31',dd:'1.31',w:'SUN',wj:'日'}];
+function apply(today){
+  var p=null;for(var i=0;i<P.length;i++){if(today>=P[i].from)p=P[i];}
+  if(!p)return null;
+  var q=function(s){return document.querySelectorAll(s)};
+  q('.hv_ttl').forEach(function(e){e.classList.toggle('cp-long',p.n[0].length>6)});
+  q('section.hv').forEach(function(e){e.setAttribute('aria-label',p.n.join(''))});
+  q('.hv_ttl span, .cam h2 .nw').forEach(function(e,i){var k=(e.closest('.hv_ttl')?Array.prototype.indexOf.call(e.parentNode.children,e):Array.prototype.indexOf.call(e.parentNode.children,e));e.textContent=p.n[k]||e.textContent});
+  q('.hv_d').forEach(function(e){if(e.firstChild&&e.firstChild.nodeType===3)e.firstChild.nodeValue=p.ds;var s=e.querySelectorAll('i span');for(var j=0;j<s.length;j++)s[j].textContent=p.w.charAt(j)});
+  q('.cam_tag').forEach(function(e){e.textContent=p.ds+'('+p.wj+')まで'});
+  q('.cam_date').forEach(function(e){if(e.firstChild&&e.firstChild.nodeType===3)e.firstChild.nodeValue=p.dd+' ';var i=e.querySelector('i');if(i)i.textContent=p.w});
+  q('small').forEach(function(e){if(e.textContent.indexOf('12/25')>-1)e.textContent=e.textContent.replace('12/25',p.ds)});
+  return p.from;
+}
+window.__gzCampaign=apply;
+apply(new Date(Date.now()+9*3600e3).toISOString().slice(0,10));
+})();
+</script>
 </body>
 </html>

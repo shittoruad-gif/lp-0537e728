@@ -93,7 +93,7 @@ small{font-size:.8em}
 
 /* レッスン風景（横に流れる写真） */
 .scene{overflow:hidden}
-.scene_tr{display:flex;gap:12px;width:max-content;animation:marq 70s linear infinite}
+.scene_tr{display:flex;gap:12px;width:max-content;animation:marq 56s linear infinite}
 .scene figure{flex:none;height:clamp(240px,38vw,520px)}
 .scene img{height:100%;width:auto;max-width:none;object-fit:cover}
 @keyframes marq{to{transform:translateX(calc(-50% - 6px))}}

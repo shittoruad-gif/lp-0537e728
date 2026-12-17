@@ -146,6 +146,7 @@ else if(h.indexOf('line.me')>-1)fbq('track','Contact',{content_name:'LINE',fv_va
     <header class="sec_hd rv"><p class="en">Price</p><h2>料金のご案内</h2><p class="sec_lead">グループレッスン（1回30分）</p></header>
     <ul class="pl rv"><li><p class="pl_n">月<b>3</b>回</p><p class="pl_p"><span>¥</span>10,890<small>税込</small></p><p class="pl_per">1回あたり 約3,630円（税込）</p></li><li class="off"><p class="pl_n">月<b>6</b>回</p><p class="pl_off">今だけ! ずーっと! <b>¥1,100 OFF</b></p><p class="pl_p"><s>通常18,480円</s><span>¥</span>17,380<small>税込</small></p><p class="pl_per">1回あたり 約2,897円（税込）</p></li><li class="off"><p class="pl_n">月<b>9</b>回</p><p class="pl_off">今だけ! ずーっと! <b>¥1,650 OFF</b></p><p class="pl_p"><s>通常24,750円</s><span>¥</span>23,100<small>税込</small></p><p class="pl_per">1回あたり 約2,567円（税込）</p></li><li class="off"><p class="pl_n">月<b>12</b>回</p><p class="pl_off">今だけ! ずーっと! <b>¥2,200 OFF</b></p><p class="pl_p"><s>通常29,040円</s><span>¥</span>26,840<small>税込</small></p><p class="pl_per">1回あたり 約2,236円（税込）</p></li></ul>
     <ul class="pl_init rv"><li>入会金 <s>通常11,000円（税込）</s> <b>今だけ無料</b></li><li>体験料 <s>通常3,850円（税込）</s> <b>今だけ無料</b></li></ul>
+    <p class="pl_video rv">※今後、レッスンプログラムに「動画レッスン枠」が加わる予定です。動画レッスン枠では、インストラクターがお一人おひとりの身体の動きやフォームのサポートに集中いたします。開始時期が決まりましたら、あらためてお知らせいたします。</p>
   </div>
 </section>
 
@@ -317,13 +318,21 @@ const t=document.querySelector('.scene_tr');if(t&&!r)t.innerHTML+=t.innerHTML;})
 })();
 </script>
 <style>.f .hv_ttl.cp-long{font-size:clamp(26px,2.8vw,42px)}@media (max-width:740px){.f .hv_ttl.cp-long{font-size:calc(var(--u)*6.8);top:calc(var(--u)*67)}}</style>
+<style>.pl_video{margin:18px auto 0;max-width:640px;font-size:12px;line-height:1.8;color:#777;text-align:left}</style>
 <!-- campaign-switch: 日付（日本時間）でキャンペーン名と期限を切り替える。12/25までは書いてあるまま -->
 <script>
 (function(){
 var P=[{from:'2026-12-26',n:['ピラティスデビュー','応援キャンペーン'],ds:'12/31',dd:'12.31',w:'THU',wj:'木'},
        {from:'2027-01-01',n:['新年の体づくり','応援キャンペーン'],ds:'1/31',dd:'1.31',w:'SUN',wj:'日'}];
+// 2027-02-01以降は毎月自動：期限＝その月の末日、名前は月ごと
+var M=['新年の体づくり','春に向けた体づくり','新生活スタート','新生活スタート','初夏の体づくり','夏に向けた体づくり','夏の体づくり','夏の体づくり','秋の体づくり','秋の体づくり','冬の体づくり','年末の体づくり'];
+function monthly(today){
+  var y=+today.slice(0,4),m=+today.slice(5,7),last=new Date(Date.UTC(y,m,0)),d=last.getUTCDate(),wd=last.getUTCDay();
+  return {from:today,n:[M[m-1],'応援キャンペーン'],ds:m+'/'+d,dd:m+'.'+d,w:['SUN','MON','TUE','WED','THU','FRI','SAT'][wd],wj:'日月火水木金土'.charAt(wd)};
+}
 function apply(today){
   var p=null;for(var i=0;i<P.length;i++){if(today>=P[i].from)p=P[i];}
+  if(today>='2027-02-01')p=monthly(today);
   if(!p)return null;
   var q=function(s){return document.querySelectorAll(s)};
   q('.hv_ttl').forEach(function(e){e.classList.toggle('cp-long',p.n[0].length>6)});

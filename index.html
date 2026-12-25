@@ -320,11 +320,11 @@ const t=document.querySelector('.scene_tr');if(t&&!r)t.innerHTML+=t.innerHTML;})
 <style>.f .hv_ttl.cp-long{font-size:clamp(26px,2.8vw,42px)}@media (max-width:740px){.f .hv_ttl.cp-long{font-size:calc(var(--u)*6.8);top:calc(var(--u)*67)}}</style>
 <style>.pl_video{margin:18px auto 0;max-width:640px;font-size:12px;line-height:1.8;color:#777;text-align:left}</style>
 <style>.pl_member{margin:28px auto 0;max-width:640px;border:1px solid #c9b49a;border-radius:10px;padding:20px 18px;background:#fff;text-align:left;line-height:1.8}.pm_h{font-size:16px;color:#8a6d4f;letter-spacing:.08em;text-align:center;margin:0 0 6px}.pm_l{font-size:13px;margin:0 0 12px;text-align:center}.pl_member ul{list-style:none;margin:0;padding:0}.pl_member li{font-size:13px;padding:10px 0;border-top:1px dashed #ddd}.pl_member li b{display:block;font-size:14px;font-weight:600;color:#333}.pm_t{display:inline-block;font-size:11px;background:#a08868;color:#fff;border-radius:99px;padding:1px 10px;margin-bottom:4px}.pm_n{font-size:12px;color:#777;margin:8px 0 0;border-top:1px dashed #ddd;padding-top:10px}</style>
-<!-- campaign-switch: 日付（日本時間）でキャンペーン名と期限を切り替える。12/25までは書いてあるまま -->
+<!-- campaign-switch: 日付（日本時間）でキャンペーン名と期限を切り替える。12/24までは書いてあるまま（12/25〜デビュー応援12/30(水)まで：お客様依頼で1日前倒し） -->
 <script>
 (function(){
-var P=[{from:'2026-12-26',n:['ピラティスデビュー','応援キャンペーン'],ds:'12/31',dd:'12.31',w:'THU',wj:'木'},
-       {from:'2027-01-01',n:['新年の体づくり','応援キャンペーン'],ds:'1/31',dd:'1.31',w:'SUN',wj:'日'}];
+var P=[{from:'2026-12-25',n:['ピラティスデビュー','応援キャンペーン'],ds:'12/30',dd:'12.30',w:'WED',wj:'水'},
+       {from:'2026-12-31',n:['新年の体づくり','応援キャンペーン'],ds:'1/31',dd:'1.31',w:'SUN',wj:'日'}];
 // 2027-02-01以降は毎月自動：期限＝その月の末日、名前は月ごと
 var M=['新年の体づくり','春に向けた体づくり','新生活スタート','新生活スタート','初夏の体づくり','夏に向けた体づくり','夏の体づくり','夏の体づくり','秋の体づくり','秋の体づくり','冬の体づくり','年末の体づくり'];
 function monthly(today){

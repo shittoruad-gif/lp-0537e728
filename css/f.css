@@ -663,3 +663,9 @@ html,body{overflow-x:clip}
 /* FVの背景が明るくなったので、ヘッダーのロゴ・メニューは最初から元の色で */
 .f .hdr:not(.on) .hdr_logo img{filter:none}
 .f .hdr:not(.on) .hdr_nav{color:var(--ink);text-shadow:none}
+/* 2026-12-25 FV下の写真3枚→レッスン動画（スマホのみ表示・PCは従来どおり非表示） */
+.f .hv>.hero_mov{display:none}
+.f .hero_mov video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e9e1d8}
+@media (max-width:740px){
+  .f .hv>.hero_mov{display:block;margin:20px 20px 0;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.95)}
+}
